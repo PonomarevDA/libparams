@@ -13,16 +13,16 @@
 #define PLATFORM_SPECIFIC_STM32F103TB_FLASH_REGISTERS_H_
 
 #ifndef BOARD_FLASH_SIZE_KB
-#define BOARD_FLASH_SIZE_KB 128U
+    #define BOARD_FLASH_SIZE_KB 128U
 #endif
 
 // STM32F103 single-bank erase geometry (PM0075, section 1.2).
 #if BOARD_FLASH_SIZE_KB >= 16 && BOARD_FLASH_SIZE_KB <= 128
-#define FLASH_PAGE_SIZE 1024U
+    #define FLASH_PAGE_SIZE 1024U
 #elif BOARD_FLASH_SIZE_KB >= 256 && BOARD_FLASH_SIZE_KB <= 512 && BOARD_FLASH_SIZE_KB % 2 == 0
-#define FLASH_PAGE_SIZE 2048U
+    #define FLASH_PAGE_SIZE 2048U
 #else
-#error "Invalid single-bank STM32F103 flash geometry"
+    #error "Invalid single-bank STM32F103 flash geometry"
 #endif
 
 // Flash memory interface registers (single-bank devices)

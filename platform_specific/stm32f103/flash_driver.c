@@ -112,7 +112,7 @@ static size_t flashRead(uint8_t* data, size_t offset, size_t bytes_to_read) {
 }
 
 static uint16_t flashGetNumberOfPages(void) {
-    return 128;
+    return (BOARD_FLASH_SIZE_KB * 1024U) / FLASH_PAGE_SIZE;
 }
 
 static uint32_t flashGetPageSize(void) {
